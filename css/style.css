@@ -1,0 +1,563 @@
+/* =============================================================
+   normalize — your mental health toolkit
+   OMORI-inspired hand-drawn aesthetic
+   "White Space" (light) & "Black Space" (dark) themes
+   ============================================================= */
+
+:root {
+  /* --- White Space (default / light) --- */
+  --paper: #f3f0e9;
+  --paper-2: #ebe7dd;
+  --ink: #1c1a17;
+  --ink-soft: #4a463f;
+  --line: #1c1a17;
+  --accent: #e4573b;      /* warm marker red-orange */
+  --accent-2: #f2b705;    /* highlighter yellow */
+  --heart: #e4573b;
+  --card: #fbfaf6;
+  --card-2: #f6f3ec;
+  --shadow: rgba(28, 26, 23, 0.16);
+  --grain: 0.05;
+}
+
+html[data-theme="black"] {
+  /* --- Black Space (dark) --- */
+  --paper: #121210;
+  --paper-2: #1a1a17;
+  --ink: #e9e4d7;
+  --ink-soft: #a49f92;
+  --line: #e9e4d7;
+  --accent: #ff6a4d;
+  --accent-2: #ffd23f;
+  --heart: #ff6a4d;
+  --card: #1c1c19;
+  --card-2: #201f1b;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --grain: 0.06;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+body {
+  margin: 0;
+  font-family: "Patrick Hand", "Comic Sans MS", cursive, sans-serif;
+  font-size: clamp(17px, 1.15vw + 14px, 20px);
+  line-height: 1.55;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* faint paper grain */
+  background-image:
+    radial-gradient(var(--ink) 0.6px, transparent 0.7px);
+  background-size: 7px 7px;
+  background-blend-mode: normal;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .4s ease, color .4s ease;
+  overflow-x: hidden;
+}
+/* dim the grain dots */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background: var(--paper);
+  opacity: calc(1 - var(--grain));
+  z-index: -1;
+  pointer-events: none;
+}
+
+h1, h2, h3, .display { font-family: "Gochi Hand", "Patrick Hand", cursive; font-weight: 400; }
+
+.svg-defs { position: absolute; }
+
+a { color: inherit; }
+
+::selection { background: var(--accent-2); color: #1c1a17; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0; z-index: 200;
+  background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 0 0 10px 0;
+}
+.skip-link:focus { left: 0; }
+
+/* -------------------------------------------------------------
+   Hand-drawn box (the signature wobble border)
+   ------------------------------------------------------------- */
+.sketch-box {
+  position: relative;
+  background: var(--card);
+  padding: 26px 28px;
+  border-radius: 14px;
+}
+.sketch-box::before {
+  content: "";
+  position: absolute; inset: 0;
+  border: 2.5px solid var(--line);
+  border-radius: 16px 12px 15px 11px;
+  filter: url(#roughen);
+  pointer-events: none;
+}
+.sketch-box::after {
+  /* offset second stroke = doodled double-line look */
+  content: "";
+  position: absolute; inset: 3px 2px -1px 3px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px 16px 11px 15px;
+  filter: url(#roughen-lite);
+  opacity: .35;
+  pointer-events: none;
+}
+
+/* -------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------- */
+.btn {
+  position: relative;
+  display: inline-block;
+  font-family: "Gochi Hand", cursive;
+  font-size: 1.15em;
+  padding: 12px 26px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 14px;
+  transition: transform .12s ease;
+}
+.btn::before {
+  content: ""; position: absolute; inset: 0;
+  border: 2.5px solid var(--line);
+  border-radius: 15px 11px 14px 12px;
+  filter: url(#roughen);
+}
+.btn:hover { transform: translateY(-2px) rotate(-.6deg); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); color: #fff; }
+html[data-theme="black"] .btn-primary { color: #1c1a17; }
+.btn-primary::before { border-color: var(--line); }
+.btn-ghost { background: var(--card); }
+
+.link-btn {
+  font-family: "Patrick Hand", cursive; font-size: .9em;
+  background: none; border: none; color: var(--ink-soft);
+  text-decoration: underline; text-decoration-style: wavy; cursor: pointer;
+}
+.link-btn:hover { color: var(--accent); }
+
+.icon-btn {
+  width: 44px; height: 44px; padding: 8px;
+  background: transparent; border: none; cursor: pointer;
+  color: var(--ink); border-radius: 12px;
+}
+.icon-btn svg { width: 100%; height: 100%; }
+.icon-btn:hover { color: var(--accent); transform: rotate(-4deg); }
+
+/* -------------------------------------------------------------
+   Nav
+   ------------------------------------------------------------- */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; gap: 18px;
+  padding: 12px clamp(16px, 4vw, 40px);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 2.5px solid var(--line);
+}
+.nav::after {
+  content:""; position:absolute; left:0; right:0; bottom:-4px; height:4px;
+  background: var(--line); filter: url(#roughen-lite); opacity:.25;
+}
+.brand { display: flex; align-items: center; text-decoration: none; margin-right: auto; }
+.brand-img { height: 34px; width: auto; display: none; }
+.has-logo .brand-img { display: block; }
+.has-logo .brand-text { display: none; }
+.brand-text {
+  position: relative;
+  font-family: "Gochi Hand", cursive; font-size: 1.9em; color: var(--ink);
+  line-height: 1;
+}
+.brand-swirl { position: absolute; width: .62em; height: .62em; left: .07em; top: .12em; color: var(--paper);
+  mix-blend-mode: normal; pointer-events:none; }
+.brand-text .brand-swirl use { color: var(--accent); }
+
+.nav-links { display: flex; align-items: center; gap: clamp(10px, 1.6vw, 26px); }
+.nav-links a {
+  font-family: "Gochi Hand", cursive; font-size: 1.2em; text-decoration: none; color: var(--ink);
+  position: relative; padding: 4px 2px; white-space: nowrap;
+}
+.nav-links a:not(.nav-cta)::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px;
+  background: var(--accent); border-radius: 3px;
+  transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
+}
+.nav-links a:not(.nav-cta):hover::after,
+.nav-links a.active::after { transform: scaleX(1); }
+.nav-cta {
+  background: var(--accent); color: #fff !important; padding: 6px 18px !important; border-radius: 12px;
+  position: relative;
+}
+html[data-theme="black"] .nav-cta { color: #1c1a17 !important; }
+.nav-cta::before {
+  content:""; position:absolute; inset:0; border:2px solid var(--line);
+  border-radius: 13px 10px 12px 11px; filter: url(#roughen-lite);
+}
+
+.nav-tools { display: flex; align-items: center; gap: 4px; }
+.theme-toggle .t-moon { display: none; }
+html[data-theme="black"] .theme-toggle .t-sun { display: none; }
+html[data-theme="black"] .theme-toggle .t-moon { display: block; }
+.menu-btn { display: none; }
+
+/* -------------------------------------------------------------
+   Hero / White Space
+   ------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 64px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 40px 20px 80px;
+  overflow: hidden;
+}
+.hero-eyebrow {
+  font-family: "Shadows Into Light", cursive; font-size: 1.3em; color: var(--ink-soft);
+  margin: 0 0 -6px; letter-spacing: 1px;
+}
+.hero-logo {
+  position: relative;
+  font-size: clamp(64px, 16vw, 168px); margin: 0; line-height: .9; letter-spacing: -2px;
+}
+.hero-swirl {
+  position: absolute; width: .52em; height: .52em; color: var(--accent);
+  left: .09em; top: .16em;
+  animation: spin 26s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero-tag {
+  font-family: "Gochi Hand", cursive; font-size: clamp(20px, 3.4vw, 34px);
+  margin: 6px 0 0; color: var(--accent);
+}
+.hero-sub { max-width: 560px; margin: 20px auto 0; color: var(--ink-soft); }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 30px; }
+
+.hero-cat { width: 92px; height: 92px; margin-top: 54px; color: var(--ink); animation: bob 4s ease-in-out infinite; }
+@keyframes bob { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-8px) } }
+.hero-cat-note { font-family: "Shadows Into Light", cursive; color: var(--ink-soft); margin: 6px 0 0; font-size: 1.15em; }
+
+.scroll-hint {
+  position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+  font-size: 30px; text-decoration: none; color: var(--ink-soft);
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+/* floating background doodles */
+.floaties { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.floaty { position: absolute; color: var(--ink); opacity: .13; }
+.floaty use { color: var(--ink); }
+.f1 { width: 90px; height: 90px; top: 14%; left: 8%; animation: drift 13s ease-in-out infinite; }
+.f2 { width: 46px; height: 46px; top: 22%; right: 12%; animation: drift 9s ease-in-out infinite reverse; }
+.f3 { width: 70px; height: 70px; bottom: 20%; left: 14%; animation: spin 30s linear infinite; opacity:.1; }
+.f4 { width: 54px; height: 54px; bottom: 26%; right: 10%; animation: drift 11s ease-in-out infinite; color: var(--accent); opacity:.16; }
+.f5 { width: 34px; height: 34px; top: 40%; left: 46%; animation: drift 8s ease-in-out infinite; }
+@keyframes drift { 0%,100%{ transform: translate(0,0) rotate(0) } 50%{ transform: translate(12px,-18px) rotate(8deg) } }
+.hero > *:not(.floaties) { position: relative; z-index: 1; }
+
+/* -------------------------------------------------------------
+   Sections
+   ------------------------------------------------------------- */
+.section { padding: clamp(60px, 9vw, 110px) clamp(18px, 6vw, 90px); max-width: 1160px; margin: 0 auto; }
+.section.alt { position: relative; }
+.section.alt::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--paper-2);
+  border-top: 3px dashed var(--line); border-bottom: 3px dashed var(--line);
+  opacity: .55;
+}
+
+.section-head { text-align: center; margin-bottom: 46px; }
+.section-ico { width: 60px; height: 60px; color: var(--accent); margin-bottom: -4px; }
+.section-ico use { color: var(--accent); }
+.section-head h2 { font-size: clamp(38px, 7vw, 68px); margin: 4px 0 0; line-height: 1; }
+.section-kicker { font-family: "Shadows Into Light", cursive; font-size: 1.35em; color: var(--ink-soft); margin: 4px 0 0; }
+.section-intro { text-align: center; max-width: 620px; margin: -20px auto 36px; color: var(--ink-soft); }
+
+/* -------------------------------------------------------------
+   About
+   ------------------------------------------------------------- */
+.about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; align-items: start; }
+.about-lead p { margin: 0 0 16px; }
+.about-lead p:last-of-type { margin-bottom: 8px; }
+.est-badge {
+  display: inline-block; font-family: "Gochi Hand", cursive; letter-spacing: 3px;
+  border: 2px solid var(--line); padding: 3px 12px; border-radius: 20px; font-size: .85em; margin-top: 8px;
+}
+.value-cards { display: grid; gap: 22px; }
+.value-card { display: grid; grid-template-columns: 54px 1fr; gap: 6px 18px; align-items: center; }
+.v-ico { width: 54px; height: 54px; grid-row: span 2; color: var(--accent); }
+.value-card h3 { margin: 0; font-size: 1.5em; align-self: end; }
+.value-card p { margin: 0; font-size: .92em; color: var(--ink-soft); align-self: start; }
+
+/* -------------------------------------------------------------
+   Awareness — flip cards
+   ------------------------------------------------------------- */
+.flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; margin-bottom: 46px; }
+.flip-card {
+  perspective: 1000px; background: none; border: none; cursor: pointer; padding: 0; font: inherit;
+  min-height: 205px;
+}
+.flip-inner {
+  position: relative; width: 100%; height: 100%; min-height: 205px;
+  transition: transform .6s cubic-bezier(.4,.7,.3,1); transform-style: preserve-3d;
+}
+.flip-card[aria-pressed="true"] .flip-inner { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 22px; border-radius: 14px; background: var(--card);
+}
+.flip-face::before {
+  content:""; position:absolute; inset:0; border:2.5px solid var(--line);
+  border-radius: 15px 11px 14px 12px; filter: url(#roughen);
+}
+.flip-back { transform: rotateY(180deg); background: var(--card-2); }
+.flip-label {
+  font-family: "Gochi Hand", cursive; text-transform: uppercase; letter-spacing: 2px;
+  font-size: .8em; padding: 2px 12px; border-radius: 14px; margin-bottom: 10px;
+}
+.flip-front .flip-label { background: var(--ink); color: var(--paper); }
+.flip-back .flip-label { background: var(--accent); color: #fff; }
+html[data-theme="black"] .flip-back .flip-label { color: #1c1a17; }
+.flip-face p { margin: 0; font-size: 1.05em; }
+.flip-front p { font-size: 1.25em; }
+
+/* signs + crisis */
+.signs { margin-bottom: 24px; }
+.signs h3, .crisis h3 { margin: 0 0 12px; font-size: 1.7em; display: flex; align-items: center; gap: 8px; }
+.mini-ico { width: 28px; height: 28px; color: var(--accent); }
+.signs-list { columns: 2; column-gap: 34px; margin: 0 0 12px; padding-left: 20px; }
+.signs-list li { margin-bottom: 8px; break-inside: avoid; }
+.signs-note { font-family: "Shadows Into Light", cursive; font-size: 1.2em; color: var(--ink-soft); margin: 0; }
+
+.crisis { background: color-mix(in srgb, var(--accent-2) 18%, var(--card)); }
+html[data-theme="black"] .crisis { background: color-mix(in srgb, var(--accent-2) 12%, var(--card)); }
+.crisis-list { list-style: none; padding: 0; margin: 14px 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 12px; }
+.crisis-list li { display: flex; flex-direction: column; padding: 10px 14px; background: var(--card); border-radius: 10px; position: relative; }
+.crisis-list li::before { content:""; position:absolute; inset:0; border:2px solid var(--line); border-radius: 11px 8px 10px 9px; filter: url(#roughen-lite); }
+.crisis-list span { font-size: .82em; color: var(--ink-soft); }
+.crisis-list strong { font-family: "Gochi Hand", cursive; font-size: 1.3em; }
+.crisis-note { font-size: .82em; color: var(--ink-soft); font-style: italic; margin: 0; }
+
+/* -------------------------------------------------------------
+   Tool layouts (mood)
+   ------------------------------------------------------------- */
+.tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+.tool-q { margin: 0 0 16px; color: var(--ink-soft); }
+.field-label { display: block; font-family: "Gochi Hand", cursive; font-size: 1.1em; margin: 16px 0 6px; }
+.field-label span { font-family: "Patrick Hand", cursive; font-size: .8em; color: var(--ink-soft); }
+
+.sketch-input {
+  width: 100%; font-family: "Patrick Hand", cursive; font-size: 1em; color: var(--ink);
+  background: var(--card-2); border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  resize: vertical;
+}
+.sketch-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+
+.mood-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.mood-opt {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 14px 6px; background: var(--card-2); border: none; cursor: pointer; border-radius: 12px;
+  font-family: "Gochi Hand", cursive; font-size: 1.05em; color: var(--ink); transition: transform .12s;
+}
+.mood-opt::before { content:""; position:absolute; inset:0; border:2.4px solid var(--line); border-radius: 13px 10px 12px 11px; filter: url(#roughen-lite); }
+.mood-opt .mood-face { width: 46px; height: 46px; }
+.mood-opt:hover { transform: translateY(-3px) rotate(-2deg); }
+.mood-opt[aria-checked="true"] { background: var(--accent); color: #fff; }
+html[data-theme="black"] .mood-opt[aria-checked="true"] { color: #1c1a17; }
+.mood-opt[aria-checked="true"] .mood-face { color: currentColor; }
+
+.save-flash { font-family: "Shadows Into Light", cursive; font-size: 1.2em; color: var(--accent); min-height: 1.4em; margin: 12px 0 0; }
+
+.mh-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.mh-head h3 { margin: 0; font-size: 1.7em; }
+.week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 16px 0; }
+.week-day { text-align: center; }
+.week-dot {
+  width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--card-2);
+  border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 1.2em;
+}
+.week-label { font-size: .68em; color: var(--ink-soft); margin-top: 3px; }
+
+.entry-list { list-style: none; padding: 0; margin: 0; max-height: 300px; overflow-y: auto; }
+.entry-item {
+  display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: start;
+  padding: 12px 4px; border-bottom: 2px dotted var(--line);
+}
+.entry-face { width: 38px; height: 38px; }
+.entry-body .entry-mood { font-family: "Gochi Hand", cursive; font-size: 1.2em; }
+.entry-body .entry-date { font-size: .78em; color: var(--ink-soft); }
+.entry-body .entry-note { font-size: .92em; margin-top: 2px; }
+.entry-del { background: none; border: none; cursor: pointer; color: var(--ink-soft); font-size: 1.1em; }
+.entry-del:hover { color: var(--accent); }
+.empty-note { text-align: center; color: var(--ink-soft); font-family: "Shadows Into Light", cursive; font-size: 1.25em; padding: 20px; }
+
+/* -------------------------------------------------------------
+   Habits
+   ------------------------------------------------------------- */
+.habit-wrap { max-width: 760px; margin: 0 auto; }
+.habit-add { margin-bottom: 26px; }
+.habit-add-row { display: flex; gap: 12px; }
+.habit-add-row .sketch-input { flex: 1; }
+.habit-suggest { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .9em; }
+.habit-suggest > span { color: var(--ink-soft); font-family: "Gochi Hand", cursive; }
+.habit-suggest button {
+  font-family: "Patrick Hand", cursive; font-size: .95em; background: var(--card-2);
+  border: 2px solid var(--line); border-radius: 20px; padding: 4px 12px; cursor: pointer; color: var(--ink);
+}
+.habit-suggest button:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.habit-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.habit-item { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 18px 22px; }
+.habit-check {
+  width: 46px; height: 46px; flex-shrink: 0; border: none; background: var(--card-2); cursor: pointer;
+  border-radius: 12px; position: relative; font-size: 26px; color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.habit-check::before { content:""; position:absolute; inset:0; border:2.5px solid var(--line); border-radius: 13px 10px 12px 11px; filter: url(#roughen-lite); }
+.habit-check .tick { transform: scale(0) rotate(-20deg); transition: transform .2s cubic-bezier(.5,1.6,.5,1); }
+.habit-item.done .habit-check { background: var(--accent); color: #fff; }
+html[data-theme="black"] .habit-item.done .habit-check { color: #1c1a17; }
+.habit-item.done .habit-check .tick { transform: scale(1) rotate(0); }
+.habit-name { font-family: "Gochi Hand", cursive; font-size: 1.5em; }
+.habit-item.done .habit-name { text-decoration: line-through; text-decoration-style: wavy; color: var(--ink-soft); }
+.habit-meta { display: flex; align-items: center; gap: 16px; }
+.habit-streak { font-family: "Gochi Hand", cursive; font-size: 1.15em; white-space: nowrap; }
+.habit-streak.hot { color: var(--accent); }
+.habit-week { display: flex; gap: 4px; }
+.hw-dot { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; }
+.hw-dot.on { background: var(--accent); border-color: var(--accent); }
+.hw-dot.today { box-shadow: 0 0 0 2px var(--accent-2); }
+.habit-del { background: none; border: none; cursor: pointer; color: var(--ink-soft); font-size: 1.2em; }
+.habit-del:hover { color: var(--accent); }
+
+/* -------------------------------------------------------------
+   Sleep
+   ------------------------------------------------------------- */
+.sleep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px; align-items: start; }
+.sleep-grid h3 { margin: 0 0 8px; font-size: 1.7em; }
+.breathe-stage { display: flex; align-items: center; justify-content: center; height: 220px; margin: 10px 0 18px; }
+.breathe-circle {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 22%, var(--card));
+  border: 3px solid var(--line);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: "Gochi Hand", cursive; font-size: 1.15em; color: var(--ink); padding: 12px;
+  transition: transform .3s ease;
+}
+.breathe-circle.run { animation: breathe478 19s ease-in-out infinite; }
+@keyframes breathe478 {
+  0%    { transform: scale(1); }
+  21%   { transform: scale(1.7); }   /* inhale 4s */
+  58%   { transform: scale(1.7); }   /* hold 7s */
+  100%  { transform: scale(1); }     /* exhale 8s */
+}
+.breathe-box { text-align: center; }
+.breathe-box .btn { margin-top: 4px; }
+
+.bedtime-results { margin-top: 16px; display: grid; gap: 8px; }
+.bedtime-pill {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px 16px; background: var(--card-2); border-radius: 10px; position: relative;
+}
+.bedtime-pill::before { content:""; position:absolute; inset:0; border:2px solid var(--line); border-radius: 11px 8px 10px 9px; filter: url(#roughen-lite); }
+.bedtime-pill.best { background: color-mix(in srgb, var(--accent) 20%, var(--card)); }
+.bedtime-time { font-family: "Gochi Hand", cursive; font-size: 1.5em; }
+.bedtime-cycles { font-size: .82em; color: var(--ink-soft); }
+
+.tips-list { margin: 0; padding-left: 22px; }
+.tips-list li { margin-bottom: 10px; }
+
+/* -------------------------------------------------------------
+   Donate
+   ------------------------------------------------------------- */
+.donate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin-bottom: 30px; }
+.donate-tier { text-align: center; }
+.donate-tier .tier-amt { font-family: "Gochi Hand", cursive; font-size: 2em; display: block; }
+.donate-tier h3 { margin: 6px 0 8px; font-size: 1.5em; }
+.donate-tier p { margin: 0; color: var(--ink-soft); font-size: .92em; }
+.donate-tier.featured { transform: scale(1.04); background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
+.ribbon {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+  background: var(--accent); color: #fff; font-family: "Gochi Hand", cursive; font-size: .85em;
+  padding: 3px 16px; border-radius: 14px; white-space: nowrap;
+}
+html[data-theme="black"] .ribbon { color: #1c1a17; }
+
+.donate-methods { text-align: center; }
+.donate-methods h3 { margin: 0 0 4px; font-size: 1.7em; }
+.donate-methods-note { font-size: .82em; color: var(--ink-soft); font-style: italic; margin: 0 0 16px; }
+.method-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; }
+.copy-chip {
+  font-family: "Patrick Hand", cursive; font-size: 1em; color: var(--ink);
+  background: var(--card-2); border: 2px solid var(--line); border-radius: 12px; padding: 10px 18px; cursor: pointer;
+  display: inline-flex; gap: 8px; align-items: center;
+}
+.copy-chip strong { font-family: "Gochi Hand", cursive; }
+.copy-hint { font-size: .78em; color: var(--ink-soft); text-decoration: underline; text-decoration-style: wavy; }
+.copy-chip:hover { border-color: var(--accent); }
+.copy-flash { font-family: "Shadows Into Light", cursive; font-size: 1.2em; color: var(--accent); min-height: 1.3em; margin: 12px 0 0; }
+
+/* -------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------- */
+.footer { text-align: center; padding: 70px 20px 50px; border-top: 3px dashed var(--line); margin-top: 40px; position: relative; }
+.footer-cat { width: 64px; height: 64px; color: var(--ink); }
+.footer-brand { font-family: "Gochi Hand", cursive; font-size: 2.6em; margin: 4px 0 0; }
+.footer-tag { font-family: "Shadows Into Light", cursive; font-size: 1.3em; color: var(--ink-soft); margin: 0 0 18px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; margin-bottom: 22px; }
+.footer-links a { font-family: "Gochi Hand", cursive; font-size: 1.15em; text-decoration: none; }
+.footer-links a:hover { color: var(--accent); }
+.footer-note { max-width: 560px; margin: 0 auto 14px; font-size: .9em; color: var(--ink-soft); }
+.footer-note a { color: var(--accent); }
+.footer-copy { font-size: .82em; color: var(--ink-soft); margin: 0; }
+
+/* -------------------------------------------------------------
+   Back to top
+   ------------------------------------------------------------- */
+.to-top {
+  position: fixed; bottom: 22px; right: 22px; width: 50px; height: 50px; z-index: 90;
+  background: var(--accent); color: #fff; border: none; border-radius: 50%; font-size: 22px; cursor: pointer;
+  opacity: 0; pointer-events: none; transform: translateY(14px); transition: opacity .3s, transform .3s;
+  box-shadow: 0 4px 10px var(--shadow);
+}
+html[data-theme="black"] .to-top { color: #1c1a17; }
+.to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+/* -------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------- */
+@media (max-width: 860px) {
+  .about-grid, .tool-grid { grid-template-columns: 1fr; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .nav-links {
+    position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch;
+    background: var(--paper); border-bottom: 2.5px solid var(--line); padding: 14px clamp(16px,4vw,40px) 22px; gap: 6px;
+    transform: translateY(-8px); opacity: 0; pointer-events: none; transition: transform .2s, opacity .2s;
+  }
+  .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .nav-links a { padding: 10px 4px; font-size: 1.35em; }
+  .nav-cta { text-align: center; }
+  .signs-list { columns: 1; }
+}
+@media (max-width: 480px) {
+  .mood-grid { grid-template-columns: repeat(2, 1fr); }
+  .habit-item { grid-template-columns: auto 1fr; }
+  .habit-meta { grid-column: 2; justify-content: flex-start; }
+  .habit-del { position: absolute; }
+  .donate-tier.featured { transform: none; }
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  html { scroll-behavior: auto; }
+}

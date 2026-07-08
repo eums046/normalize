@@ -1,0 +1,17 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Claude Code — machine-specific local settings (keep launch.json shared)
+.claude/settings.local.json
+
+# Logs
+*.log
+
+# The visitor's real logo (optional — uncomment if you'd rather not commit it)
+# assets/logo.png

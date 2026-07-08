@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="white">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f3f0e9" />
+  <meta name="description" content="Normalize — your mental health toolkit. A gentle, hand-drawn space for mood tracking, habits, sleep support, and awareness. Est. 2026." />
+  <title>normalize — your mental health toolkit</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&family=Shadows+Into+Light&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ==================== HAND-DRAWN SVG FILTERS & ICON SPRITE ==================== -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- The "roughen" filter is what makes borders & doodles look hand-drawn / wobbly -->
+      <filter id="roughen">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="4" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="4" />
+      </filter>
+      <filter id="roughen-lite">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" />
+      </filter>
+    </defs>
+
+    <!-- Reusable doodle icons (childlike sketch style, on purpose) -->
+    <symbol id="i-spiral" viewBox="0 0 100 100">
+      <path d="M50 50 C50 44 58 44 58 51 C58 61 44 61 42 49 C39 33 58 30 66 44 C76 61 54 76 34 66 C10 53 30 20 56 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 100 100">
+      <path d="M50 80 C18 58 20 30 38 30 C48 30 50 42 50 44 C50 42 52 30 62 30 C80 30 82 58 50 80 Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-bulb" viewBox="0 0 100 100">
+      <path d="M50 16 C33 16 22 28 22 44 C22 55 30 61 34 68 C37 73 37 78 37 78 L63 78 C63 78 63 73 66 68 C70 61 78 55 78 44 C78 28 67 16 50 16 Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M40 84 L60 84 M43 90 L57 90" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M44 44 C44 36 56 36 56 44 M50 44 L50 66" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-mood" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="4.5"/>
+      <circle cx="38" cy="44" r="2.6" fill="currentColor"/>
+      <circle cx="62" cy="44" r="2.6" fill="currentColor"/>
+      <path d="M36 62 C43 70 57 70 64 62" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-sprout" viewBox="0 0 100 100">
+      <path d="M50 84 L50 44" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M50 54 C34 54 26 42 28 30 C44 30 52 40 50 54 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M50 48 C66 48 74 36 72 24 C56 24 48 34 50 48 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M36 84 L64 84" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 100 100">
+      <path d="M64 20 C42 22 28 40 30 60 C32 78 48 86 64 82 C50 78 42 64 44 50 C46 34 54 24 64 20 Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M74 34 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-hand-heart" viewBox="0 0 100 100">
+      <path d="M50 46 C40 34 24 40 26 54 C28 66 50 76 50 76 C50 76 72 66 74 54 C76 40 60 34 50 46 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M20 84 C20 72 34 70 50 76 C66 70 80 72 80 84" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-cat" viewBox="0 0 100 100">
+      <path d="M28 40 L24 20 L40 32 M72 40 L76 20 L60 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M28 40 C24 58 30 78 50 78 C70 78 76 58 72 40 C68 28 60 24 50 24 C40 24 32 28 28 40 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="41" cy="50" r="2.4" fill="currentColor"/>
+      <circle cx="59" cy="50" r="2.4" fill="currentColor"/>
+      <path d="M50 56 l-3 4 h6 z M50 60 v4 M50 62 c-4 0 -6 3 -8 3 M50 62 c4 0 6 3 8 3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22 52 h12 M22 58 h12 M66 52 h12 M66 58 h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 100 100">
+      <path d="M50 20 l9 20 22 2 -17 15 6 22 -20 -12 -20 12 6 -22 -17 -15 22 -2 z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 100 100">
+      <path d="M28 66 C16 66 14 50 26 48 C26 34 46 32 50 44 C56 34 76 38 74 52 C86 52 86 66 74 66 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="18" fill="none" stroke="currentColor" stroke-width="4"/>
+      <path d="M50 18 v-10 M50 92 v-10 M18 50 h-10 M92 50 h-10 M27 27 l-7 -7 M73 27 l7 -7 M27 73 l-7 7 M73 73 l7 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 100 100">
+      <path d="M20 32 H80 M20 50 H80 M20 68 H80" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <!-- ==================== NAV ==================== -->
+  <header class="nav" id="top">
+    <a class="brand" href="#home" aria-label="normalize — home">
+      <img src="assets/logo.png" alt="normalize" class="brand-img"
+           onload="document.documentElement.classList.add('has-logo')" />
+      <span class="brand-text">normalize<svg class="brand-swirl"><use href="#i-spiral"/></svg></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#about">about us</a>
+      <a href="#awareness">awareness</a>
+      <a href="#mood">mood</a>
+      <a href="#habits">habits</a>
+      <a href="#sleep">sleep</a>
+      <a href="#donate" class="nav-cta">donate</a>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle White Space / Black Space" title="White Space / Black Space">
+        <svg class="t-sun" viewBox="0 0 100 100"><use href="#i-sun"/></svg>
+        <svg class="t-moon" viewBox="0 0 100 100"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 100 100"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO / WHITE SPACE ==================== -->
+    <section class="hero" id="home">
+      <div class="floaties" aria-hidden="true">
+        <svg class="floaty f1" viewBox="0 0 100 100"><use href="#i-cloud"/></svg>
+        <svg class="floaty f2" viewBox="0 0 100 100"><use href="#i-star"/></svg>
+        <svg class="floaty f3" viewBox="0 0 100 100"><use href="#i-spiral"/></svg>
+        <svg class="floaty f4" viewBox="0 0 100 100"><use href="#i-heart"/></svg>
+        <svg class="floaty f5" viewBox="0 0 100 100"><use href="#i-star"/></svg>
+      </div>
+
+      <p class="hero-eyebrow">welcome to</p>
+      <h1 class="hero-logo">
+        normalize<svg class="hero-swirl" aria-hidden="true"><use href="#i-spiral"/></svg>
+      </h1>
+      <p class="hero-tag">your mental health toolkit</p>
+      <p class="hero-sub">A quiet little space to check in with yourself — track your mood, build gentle habits,
+        rest better, and learn that whatever you're feeling is okay. You're not alone here.</p>
+
+      <div class="hero-actions">
+        <a href="#mood" class="btn btn-primary">check in with yourself</a>
+        <a href="#about" class="btn btn-ghost">what is this?</a>
+      </div>
+
+      <svg class="hero-cat" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-cat"/></svg>
+      <p class="hero-cat-note">it's okay to just exist for a moment.</p>
+
+      <a href="#about" class="scroll-hint" aria-hidden="true">↓</a>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section class="section" id="about">
+      <div class="section-head">
+        <svg class="section-ico"><use href="#i-heart"/></svg>
+        <h2>about us</h2>
+        <p class="section-kicker">who we are &amp; why we're here</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="sketch-box about-lead">
+          <p><strong>Normalize</strong> is a youth-led community project on a simple mission: to
+            <em>normalize</em> talking about mental health. We're a group of friends who believe that
+            checking in on your mind should feel as ordinary as brushing your teeth.</p>
+          <p>So we built a free toolkit — no logins, no judgment, no cost — that lives right here in your
+            browser. Everything you write stays on <em>your</em> device. This is your space.</p>
+          <span class="est-badge">EST. 2026</span>
+        </div>
+
+        <div class="value-cards">
+          <div class="sketch-box value-card">
+            <svg class="v-ico"><use href="#i-mood"/></svg>
+            <h3>no shame</h3>
+            <p>Every feeling is valid. There are no "wrong" emotions to log here — only human ones.</p>
+          </div>
+          <div class="sketch-box value-card">
+            <svg class="v-ico"><use href="#i-sprout"/></svg>
+            <h3>small steps</h3>
+            <p>Healing isn't a straight line. We celebrate tiny wins — one habit, one good night's sleep.</p>
+          </div>
+          <div class="sketch-box value-card">
+            <svg class="v-ico"><use href="#i-hand-heart"/></svg>
+            <h3>for everyone</h3>
+            <p>Free and open to all. Made for students, by students, and anyone who needs a soft place to land.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AWARENESS ==================== -->
+    <section class="section alt" id="awareness">
+      <div class="section-head">
+        <svg class="section-ico"><use href="#i-bulb"/></svg>
+        <h2>awareness</h2>
+        <p class="section-kicker">breaking the stigma, one fact at a time</p>
+      </div>
+
+      <p class="section-intro">A lot of what keeps people silent is myth. Tap a card to flip it over.</p>
+
+      <div class="flip-grid" id="flipGrid">
+        <button class="flip-card" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><span class="flip-label">myth</span><p>"You should just get over it."</p></div>
+            <div class="flip-face flip-back"><span class="flip-label">fact</span><p>Mental health conditions are real and often need support to heal — the same way a broken bone does.</p></div>
+          </div>
+        </button>
+        <button class="flip-card" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><span class="flip-label">myth</span><p>"Asking for help is weak."</p></div>
+            <div class="flip-face flip-back"><span class="flip-label">fact</span><p>Reaching out is one of the bravest, strongest things a person can do. It takes real courage.</p></div>
+          </div>
+        </button>
+        <button class="flip-card" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><span class="flip-label">myth</span><p>"Only certain people struggle."</p></div>
+            <div class="flip-face flip-back"><span class="flip-label">fact</span><p>Roughly 1 in every 8 people worldwide lives with a mental health condition. You are in good company.</p></div>
+          </div>
+        </button>
+        <button class="flip-card" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-face flip-front"><span class="flip-label">myth</span><p>"Talking about it makes it worse."</p></div>
+            <div class="flip-face flip-back"><span class="flip-label">fact</span><p>Naming what you feel — to a friend, journal, or pro — is often the first step toward feeling lighter.</p></div>
+          </div>
+        </button>
+      </div>
+
+      <div class="signs sketch-box">
+        <h3><svg class="mini-ico"><use href="#i-star"/></svg> gentle signs to check in on a friend</h3>
+        <ul class="signs-list">
+          <li>Pulling away from people or things they used to love</li>
+          <li>Big changes in sleep, appetite, or energy</li>
+          <li>Feeling hopeless, numb, or "too much" for a while</li>
+          <li>Saying goodbye-ish things or giving belongings away</li>
+        </ul>
+        <p class="signs-note">You don't need the perfect words. "Hey, I've noticed you seem off — I'm here" is enough.</p>
+      </div>
+
+      <!-- CRISIS RESOURCES — replace the numbers below with the correct ones for YOUR region -->
+      <div class="crisis sketch-box" id="crisis">
+        <h3>💛 need to talk to someone right now?</h3>
+        <p>If you or someone you know is in immediate danger, please reach out. You matter, and help is real.</p>
+        <ul class="crisis-list">
+          <li><span>Emergency</span><strong>911</strong></li>
+          <li><span>PH · NCMH Crisis Hotline</span><strong>1553 · 1800-1888-1553</strong></li>
+          <li><span>US &amp; Canada · Suicide &amp; Crisis</span><strong>988</strong></li>
+          <li><span>Your local hotline</span><strong>add yours here</strong></li>
+        </ul>
+        <p class="crisis-note">Please verify and swap in the correct hotlines for your community before publishing.</p>
+      </div>
+    </section>
+
+    <!-- ==================== MOOD TRACKER ==================== -->
+    <section class="section" id="mood">
+      <div class="section-head">
+        <svg class="section-ico"><use href="#i-mood"/></svg>
+        <h2>mood tracker</h2>
+        <p class="section-kicker">how are you, really?</p>
+      </div>
+
+      <div class="tool-grid">
+        <div class="sketch-box mood-logger">
+          <p class="tool-q">Pick the feeling that fits closest right now.</p>
+          <div class="mood-grid" id="moodGrid" role="radiogroup" aria-label="Choose your mood"></div>
+
+          <label class="field-label" for="moodNote">anything you'd like to note? <span>(optional, stays on your device)</span></label>
+          <textarea id="moodNote" class="sketch-input" rows="3" maxlength="280" placeholder="today felt like..."></textarea>
+
+          <button class="btn btn-primary" id="moodSave">log this moment</button>
+          <p class="save-flash" id="moodFlash" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="sketch-box mood-history">
+          <div class="mh-head">
+            <h3>your recent check-ins</h3>
+            <button class="link-btn" id="moodClear">clear all</button>
+          </div>
+          <div class="week-strip" id="moodWeek" aria-label="Last 7 days"></div>
+          <ul class="entry-list" id="moodList"></ul>
+          <p class="empty-note" id="moodEmpty">No check-ins yet. Your first one is waiting whenever you're ready. 🌱</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HABIT TRACKER ==================== -->
+    <section class="section alt" id="habits">
+      <div class="section-head">
+        <svg class="section-ico"><use href="#i-sprout"/></svg>
+        <h2>habit tracker</h2>
+        <p class="section-kicker">tiny things, watered daily</p>
+      </div>
+
+      <div class="habit-wrap">
+        <form class="habit-add sketch-box" id="habitForm">
+          <label class="field-label" for="habitInput">plant a new habit</label>
+          <div class="habit-add-row">
+            <input id="habitInput" class="sketch-input" type="text" maxlength="40" placeholder="e.g. drink water · step outside · text a friend" />
+            <button class="btn btn-primary" type="submit">add</button>
+          </div>
+          <div class="habit-suggest" id="habitSuggest">
+            <span>try:</span>
+            <button type="button" data-h="drink a glass of water">💧 water</button>
+            <button type="button" data-h="step outside for 5 min">🌤️ fresh air</button>
+            <button type="button" data-h="10 deep breaths">🫁 breathe</button>
+            <button type="button" data-h="write one good thing">✏️ gratitude</button>
+          </div>
+        </form>
+
+        <ul class="habit-list" id="habitList"></ul>
+        <p class="empty-note" id="habitEmpty">No habits yet — plant your first one above. Small is perfect. 🌿</p>
+      </div>
+    </section>
+
+    <!-- ==================== SLEEP SUPPORT ==================== -->
+    <section class="section" id="sleep">
+      <div class="section-head">
+        <svg class="section-ico"><use href="#i-moon"/></svg>
+        <h2>sleep support</h2>
+        <p class="section-kicker">let's wind down together</p>
+      </div>
+
+      <div class="sleep-grid">
+        <div class="sketch-box breathe-box">
+          <h3>breathe with the circle</h3>
+          <p class="tool-q">The 4-7-8 breath. Follow the circle and let your shoulders drop.</p>
+          <div class="breathe-stage">
+            <div class="breathe-circle" id="breatheCircle"><span id="breatheText">tap to begin</span></div>
+          </div>
+          <button class="btn btn-primary" id="breatheToggle">start</button>
+        </div>
+
+        <div class="sketch-box bedtime-box">
+          <h3>bedtime calculator</h3>
+          <p class="tool-q">Sleep runs in ~90-minute cycles. Tell us when you need to wake up and we'll find good times to fall asleep.</p>
+          <label class="field-label" for="wakeTime">I need to wake up at</label>
+          <input id="wakeTime" class="sketch-input" type="time" value="06:30" />
+          <button class="btn btn-primary" id="bedtimeCalc">find my bedtimes</button>
+          <div class="bedtime-results" id="bedtimeResults" aria-live="polite"></div>
+        </div>
+
+        <div class="sketch-box tips-box">
+          <h3>a soft wind-down list</h3>
+          <ul class="tips-list">
+            <li>Dim the lights an hour before bed 🌙</li>
+            <li>Park your phone across the room</li>
+            <li>Same sleep &amp; wake time, even weekends</li>
+            <li>Cool, dark, quiet room</li>
+            <li>If your mind races, jot it down — it'll keep till morning</li>
+            <li>Be kind to yourself if sleep is hard tonight</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DONATE ==================== -->
+    <section class="section alt" id="donate">
+      <div class="section-head">
+        <svg class="section-ico"><use href="#i-hand-heart"/></svg>
+        <h2>donate</h2>
+        <p class="section-kicker">help us keep this free</p>
+      </div>
+
+      <p class="section-intro">Normalize is free and always will be. Donations keep our tools running and fund
+        mental-health workshops in schools &amp; communities. Every bit helps someone feel less alone.</p>
+
+      <div class="donate-grid">
+        <div class="sketch-box donate-tier">
+          <span class="tier-amt">☕ ₱50</span>
+          <h3>a warm drink</h3>
+          <p>Keeps the lights on and the website running for a week.</p>
+        </div>
+        <div class="sketch-box donate-tier featured">
+          <span class="ribbon">most love</span>
+          <span class="tier-amt">🧡 ₱250</span>
+          <h3>a helping hand</h3>
+          <p>Funds printed resources &amp; toolkits for one classroom of students.</p>
+        </div>
+        <div class="sketch-box donate-tier">
+          <span class="tier-amt">🌟 ₱1000</span>
+          <h3>a whole workshop</h3>
+          <p>Sponsors a full mental-health awareness session in a local school.</p>
+        </div>
+      </div>
+
+      <div class="donate-methods sketch-box">
+        <h3>ways to give</h3>
+        <p class="donate-methods-note">Swap these placeholders for your real accounts &amp; links.</p>
+        <div class="method-row">
+          <button class="copy-chip" data-copy="0917-000-0000">GCash · <strong>0917-000-0000</strong> <span class="copy-hint">copy</span></button>
+          <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">Ko-fi</a>
+        </div>
+        <p class="copy-flash" id="copyFlash" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <svg class="footer-cat" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-cat"/></svg>
+    <p class="footer-brand">normalize</p>
+    <p class="footer-tag">your mental health toolkit · est. 2026</p>
+    <div class="footer-links">
+      <a href="#about">about</a><a href="#awareness">awareness</a><a href="#mood">mood</a>
+      <a href="#habits">habits</a><a href="#sleep">sleep</a><a href="#donate">donate</a>
+    </div>
+    <p class="footer-note">Normalize is a peer-support toolkit made with care — not a substitute for professional
+      diagnosis or treatment. If you're struggling, please reach out to a trusted person or a
+      <a href="#crisis">crisis line</a>. You deserve real support. 💛</p>
+    <p class="footer-copy">made by friends who care · your data stays on your device</p>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
